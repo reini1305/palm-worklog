@@ -26,7 +26,7 @@ REC_HDR = struct.Struct(">HBBhh")
 REC_DELETED = 0x80
 PAGE_SIZES = {"a4": A4, "letter": LETTER}
 WEEK_STARTS = {"monday": 0, "sunday": 6}
-
+MONTHS = {"all": 0, "january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6, "july": 7, "august": 8, "september": 9, "october": 10, "november": 11, "december": 12}
 
 @dataclass
 class Day:
@@ -104,8 +104,8 @@ def month_days(year, month):
 # ----------------------------------------------------------------- PDF
 
 class Builder:
-    def __init__(self, days, year, first, date_fmt):
-        self.days, self.year, self.first, self.date_fmt = days, year, first, date_fmt
+    def __init__(self, days, year, month, first, date_fmt):
+        self.days, self.year, self.month, self.first, self.date_fmt = days, year, month, first, date_fmt
         ss = getSampleStyleSheet()
         self.h1, self.h2 = ss["Heading1"], ss["Heading2"]
         self.body = ss["BodyText"].clone("cell", fontSize=8.5, leading=10.5,
@@ -195,10 +195,16 @@ class Builder:
         return [KeepTogether([Paragraph(title, self.h2), Spacer(0, 2 * mm)]), t, PageBreak()]
 
     def story(self, width):
-        out = self.year_page(width)
-        for m in range(1, 13):
-            out += self.month_page(m, width)
-            for w in weeks_of_month(self.year, m, self.first):
+        # If month is 0, we want everything!
+        if self.month == 0:
+            out = self.year_page(width)
+            for m in range(1, 13):
+                out += self.month_page(m, width)
+                for w in weeks_of_month(self.year, m, self.first):
+                    out += self.week_page(w, width)
+        else:
+            out = self.month_page(self.month, width)
+            for w in weeks_of_month(self.year, self.month, self.first):
                 out += self.week_page(w, width)
         return out[:-1]   # no trailing blank page
 
@@ -215,6 +221,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("pdb", help="WorkLogDB-WkJn.pdb from the HotSync backup folder")
     p.add_argument("--year", type=int, default=date.today().year)
+    p.add_argument("--month", choices=MONTHS, default="all")
     p.add_argument("-o", "--output", help="default: worklog-<year>.pdf")
     p.add_argument("--first-day", choices=WEEK_STARTS, default="monday",
                    help="first day of the week (default: monday)")
@@ -224,12 +231,17 @@ def main():
                    help="strftime format for days (default: '%%a %%d.%%m.')")
     args = p.parse_args()
 
-    out = args.output or f"worklog-{args.year}.pdf"
+    # The default output filename will have the month in it (if a valid month has been entered)
+    out = args.output or (
+        f"worklog-{args.month}-{args.year}.pdf"
+        if MONTHS[args.month] != 0 
+        else f"worklog-{args.year}.pdf"
+    )
     doc = SimpleDocTemplate(out, pagesize=PAGE_SIZES[args.page_size],
                             leftMargin=15 * mm, rightMargin=15 * mm,
                             topMargin=15 * mm, bottomMargin=18 * mm,
                             title=f"WorkLog {args.year}")
-    b = Builder(read_pdb(args.pdb), args.year, WEEK_STARTS[args.first_day], args.date_format)
+    b = Builder(read_pdb(args.pdb), args.year, MONTHS[args.month], WEEK_STARTS[args.first_day], args.date_format)
     doc.build(b.story(doc.width), onFirstPage=footer, onLaterPages=footer)
     print(out)
 

@@ -1,10 +1,13 @@
 /*
- * Read-only access to the built-in Datebook (DatebookDB, creator 'date').
+ * Read-only access to the built-in calendar: Palm Calendar (CalendarDB-PDat,
+ * creator 'PDat', Palm OS 5.2.1+) if present, else the classic Datebook
+ * (DatebookDB, creator 'date', also used by DateBk).
  *
  * A packed appointment record is an ApptHdr, followed by the optional
  * parts its flags announce, in this order: alarm (2 bytes), repeat info
  * (ApptRepeat), exceptions (UInt16 count + DateType list), description
- * and note (NUL-terminated).
+ * and note (NUL-terminated). Palm Calendar uses the same layout and flag
+ * bits and appends a location (flag 0x0200) and blobs after the note.
  */
 
 #include "calendar.h"
@@ -13,7 +16,8 @@
 #include "helpers.h"
 
 #define calType         'DATA'
-#define calCreator      'date'
+#define calCreator      'PDat'          /* Palm Calendar */
+#define dateCreator     'date'          /* classic Datebook */
 
 #define apptAlarm       0x4000
 #define apptRepeat      0x2000
@@ -41,15 +45,50 @@ typedef struct {
     UInt8    reserved2;
 } ApptRepeat;
 
+static UInt16 sLoaded = 0xFFFF;    /* day currently in gCal */
+
 void OpenCalendar(void)
 {
+    /* Devices with Palm Calendar may keep a stale DatebookDB around. */
     gCalDB = DmOpenDatabaseByTypeCreator(calType, calCreator, dmModeReadOnly);
+    if (!gCalDB)
+        gCalDB = DmOpenDatabaseByTypeCreator(calType, dateCreator,
+                                             dmModeReadOnly);
 }
 
 void CloseCalendar(void)
 {
     if (gCalDB) DmCloseDatabase(gCalDB);
     gCalDB = NULL;
+}
+
+/* Copies the name of a Datebook category (dmCategoryLength bytes) from the
+ * standard category info at the start of the app info block; false if the
+ * category is unused. Unfiled always has a name. */
+Boolean CalCategoryName(UInt16 cat, Char *name)
+{
+    LocalID id, appInfo = 0;
+    UInt16 card;
+
+    name[0] = 0;
+    if (gCalDB
+        && DmOpenDatabaseInfo(gCalDB, &id, NULL, NULL, &card, NULL) == errNone
+        && DmDatabaseInfo(card, id, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+                          &appInfo, NULL, NULL, NULL) == errNone
+        && appInfo) {
+        AppInfoType *ai = (AppInfoType *)MemLocalIDToLockedPtr(appInfo, card);
+        StrNCopy(name, ai->categoryLabels[cat], dmCategoryLength - 1);
+        name[dmCategoryLength - 1] = 0;
+        MemPtrUnlock(ai);
+    }
+    if (cat == dmUnfiledCategory && !name[0]) StrCopy(name, "Unfiled");
+    return name[0] != 0;
+}
+
+/* Forces the next LoadCalendar to rescan, e.g. after the filter changed. */
+void InvalidateCalendar(void)
+{
+    sLoaded = 0xFFFF;
 }
 
 /* Walk the optional parts; returns the description (never NULL). */
@@ -135,15 +174,15 @@ static Boolean Occurs(ApptHdr *a, ApptRepeat *rep, DateType *exc,
     return false;
 }
 
-/* Fill gCal with the day's events, sorted by start time (untimed first).
- * The Datebook can't change while we run, so a day is only scanned once. */
+/* Fill gCal with the day's events in the selected categories, sorted by
+ * start time (untimed first). The Datebook can't change while we run, so a
+ * day is only scanned once. */
 void LoadCalendar(UInt16 day)
 {
-    static UInt16 loaded = 0xFFFF;
     UInt16 i, n;
 
-    if (day == loaded) return;
-    loaded = day;
+    if (day == sLoaded) return;
+    sLoaded = day;
     gNumCal = 0;
     if (!gCalDB) return;
 
@@ -157,6 +196,8 @@ void LoadCalendar(UInt16 day)
 
         DmRecordInfo(gCalDB, i, &attr, NULL, NULL);
         if (attr & (dmRecAttrDelete | dmRecAttrSecret)) continue;
+        if (!(gCalCategories & ((UInt16)1 << (attr & dmRecAttrCategoryMask))))
+            continue;
         h = DmQueryRecord(gCalDB, i);
         if (!h) continue;
         a = (ApptHdr *)MemHandleLock(h);

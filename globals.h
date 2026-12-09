@@ -30,5 +30,6 @@ extern const Char *kMonth[12];
 extern Char      gCalendarWeek[4];
 
 extern Boolean   gShowFullDescription;
+extern UInt16    gCalCategories;        /* Datebook categories to show */
 
 #endif //GLOBALS_H

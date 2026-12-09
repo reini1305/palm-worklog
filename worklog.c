@@ -18,20 +18,26 @@
 #include "month.h"
 #include "calendar.h"
 #include "beam.h"
+#include "prefs.h"
 
 static void LoadPrefs(void)
 {
     AppPrefs p;
     UInt16 size = sizeof(p);
     Int16 ver = PrefGetAppPreferences(appCreator, appPrefID, &p, &size, true);
-    if (ver == appPrefVersion && size == sizeof(p))
+    if (ver == noPreferenceFound) return;
+    if (ver >= 1 && size >= sizeof(Boolean))      /* v1 had only this */
         gShowFullDescription = p.showFullDescription;
+    if (ver >= 2 && size >= sizeof(p))
+        gCalCategories = p.calCategories;
 }
 
 static void SavePrefs(void)
 {
     AppPrefs p;
     p.showFullDescription = gShowFullDescription;
+    p.reserved = 0;
+    p.calCategories = gCalCategories;
     PrefSetAppPreferences(appCreator, appPrefID, appPrefVersion,
                           &p, sizeof(p), true);
 }
@@ -48,6 +54,7 @@ static Boolean AppHandleEvent(EventType *e)
     case DayForm:   FrmSetEventHandler(frm, DayFormHandleEvent);   break;
     case MonthForm: FrmSetEventHandler(frm, MonthFormHandleEvent); break;
     case EditForm:  FrmSetEventHandler(frm, EditFormHandleEvent);  break;
+    case PrefsForm: FrmSetEventHandler(frm, PrefsFormHandleEvent); break;
     }
     return true;
 }

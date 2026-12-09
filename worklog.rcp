@@ -1,7 +1,7 @@
 #include "resources.h"
 
 APPLICATIONICONNAME 1000 "WorkLog"
-VERSION 1 "1.7"
+VERSION 1 "1.8"
 ICONFAMILY "icon_large.bmp" "" "" "" TRANSPARENT 255 0 255
 SMALLICONFAMILY "icon_small.bmp" "" "" "" TRANSPARENT 255 0 255
 
@@ -11,7 +11,6 @@ NOFRAME
 MENUID DayMenuBar
 BEGIN
   TITLE "W  "
-  CHECKBOX "Full" ID DayShowFull AT (30 1 50 12) CHECKED
   REPEATBUTTON "\002" ID DayPrev AT (80 1 10 12) NOFRAME FONT 4
   BUTTON "Wed 00/00" ID DayDate AT (90 1 58 12) NOFRAME FONT 1
   REPEATBUTTON "\003" ID DayNext AT (148 1 10 12) NOFRAME FONT 4
@@ -42,6 +41,7 @@ BEGIN
     MENUITEM "Copy Open Todos" ID DayMenuCopyTodos "P"
     MENUITEM "Beam All Entries" ID DayMenuBeam
     MENUITEM SEPARATOR
+    MENUITEM "Preferences..." ID DayMenuPrefs "R"
     MENUITEM "About WorkLog" ID DayMenuAbout
   END
 END
@@ -89,6 +89,20 @@ BEGIN
   GRAFFITISTATEINDICATOR AT (140 89)
 END
 
+/* ------------------------------------------------ Preferences (modal) */
+FORM ID PrefsForm AT (2 30 156 128)
+MODAL
+SAVEBEHIND
+DEFAULTBTNID PrefsCancel
+BEGIN
+  TITLE "Preferences"
+  CHECKBOX "Show full description" ID PrefsShowFull AT (6 16 AUTO AUTO)
+  LABEL "Show calendar categories:" ID PrefsCatLabel AT (6 32)
+  LIST "" ID PrefsCatList AT (6 45 144 55) VISIBLEITEMS 5
+  BUTTON "OK" ID PrefsOK AT (6 113 30 12)
+  BUTTON "Cancel" ID PrefsCancel AT (42 113 36 12)
+END
+
 /* ------------------------------------------------------------- Alerts */
 ALERT ID RomIncompatibleAlert
 ERROR
@@ -119,7 +133,7 @@ ALERT ID AboutAlert
 INFORMATION
 BEGIN
   TITLE "About WorkLog"
-  MESSAGE "WorkLog 1.7\n\nMeetings, to-dos and work hours, one day at a time."
+  MESSAGE "WorkLog 1.8\n\nMeetings, to-dos and work hours, one day at a time."
   BUTTONS "OK"
 END
 

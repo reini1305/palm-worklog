@@ -17,7 +17,6 @@
 #define DayMonth              1012
 #define DayBeginLabel         1013
 #define DayEndLabel           1014
-#define DayShowFull           1015
 
 #define MonthForm             1100
 #define MonthPrev             1101
@@ -36,6 +35,13 @@
 #define EditCancel            1205
 #define EditDelete            1206
 
+#define PrefsForm             1300
+#define PrefsShowFull         1301
+#define PrefsCatLabel         1302
+#define PrefsCatList          1303
+#define PrefsOK               1304
+#define PrefsCancel           1305
+
 /* Menus */
 #define DayMenuBar            2000
 #define DayMenuBeginNow       2001
@@ -45,6 +51,7 @@
 #define DayMenuAbout          2005
 #define DayMenuCopyTodos      2006
 #define DayMenuBeam           2007
+#define DayMenuPrefs          2008
 
 #define MonthMenuBar          2100
 #define MonthMenuToday        2101

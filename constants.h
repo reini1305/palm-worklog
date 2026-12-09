@@ -49,10 +49,13 @@ typedef struct {
 } CalEvent;
 
 #define appPrefID       0
-#define appPrefVersion  1
+#define appPrefVersion  2
+#define allCategories   0xFFFF
 
 typedef struct {
     Boolean showFullDescription;
+    UInt8   reserved;
+    UInt16  calCategories;  /* bit n set: show Datebook category n */
 } AppPrefs;
 
 #endif //CONSTANTS_H

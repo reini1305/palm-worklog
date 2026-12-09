@@ -5,6 +5,7 @@
 #include "helpers.h"
 #include "calendar.h"
 #include "beam.h"
+#include "prefs.h"
 
 static void AddLines(Column *c, UInt16 rec, Char *text, UInt8 cal)
 {
@@ -161,7 +162,6 @@ void DrawDay(FormType *frm)
     CtlSetLabel((ControlType *)GetObj(frm, DayBegin), gBeginLabel);
     FormatTime(gEnd, gEndLabel);
     CtlSetLabel((ControlType *)GetObj(frm, DayEnd), gEndLabel);
-    CtlSetValue((ControlType *)GetObj(frm, DayShowFull), gShowFullDescription);
     FormatWeek(gDay);
     FrmSetTitle(frm, gCalendarWeek);
 
@@ -340,11 +340,6 @@ Boolean DayFormHandleEvent(EventType *e)
 
     case ctlSelectEvent:
         switch (e->data.ctlSelect.controlID) {
-        case DayShowFull:
-            gShowFullDescription = !gShowFullDescription;
-            LoadDay();
-            DrawDay(frm);
-            return true;
         case DayDate: {
             DateType d = ToDate(gDay);
             Int16 month = d.month, day = d.day, year = d.year + firstYear;
@@ -420,6 +415,9 @@ Boolean DayFormHandleEvent(EventType *e)
             break;
         case DayMenuBeam:
             BeamAll();
+            break;
+        case DayMenuPrefs:
+            FrmPopupForm(PrefsForm);
             break;
         case DayMenuAbout:
             FrmAlert(AboutAlert);

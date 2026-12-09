@@ -24,6 +24,7 @@ Char      gMonthLabel[10], gEditTimeLabel[6];
 Char      gCalendarWeek[4];
 
 Boolean   gShowFullDescription = true;
+UInt16    gCalCategories = allCategories;
 
 const Char *kMonth[12] = { "Jan", "Feb", "Mar", "Apr", "May", "Jun",
                            "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };

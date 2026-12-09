@@ -206,6 +206,24 @@ static Boolean HasTodo(const Char *text)
     return found;
 }
 
+static void DeleteBegin(FormType *frm)
+{
+    UInt16 i = FindDay(gDay);
+    MemHandle h = DmQueryRecord(gDB, i);
+    RecHdr *r;
+    if (!h) return;
+    r = (RecHdr *)MemHandleLock(h);
+    if (r->kind == kindDay) {
+        MemHandleUnlock(h);
+        DmRemoveRecord(gDB, i);
+        DmInsertionSort(gDB, CompareRecs, 0);
+    } else {
+        MemHandleUnlock(h);
+    }
+    LoadDay();
+    DrawDay(frm);
+}
+
 /*
  * Copy the open to-dos of the last earlier day that has any to-dos
  * (skipping empty days such as weekends) to the shown day.
@@ -418,6 +436,8 @@ Boolean DayFormHandleEvent(EventType *e)
             break;
         case DayMenuPrefs:
             FrmPopupForm(PrefsForm);
+        case DayMenuDeleteBegin:
+            DeleteBegin(frm);
             break;
         case DayMenuAbout:
             FrmAlert(AboutAlert);

@@ -52,6 +52,7 @@
 #define DayMenuCopyTodos      2006
 #define DayMenuBeam           2007
 #define DayMenuPrefs          2008
+#define DayMenuDeleteBegin    2009
 
 #define MonthMenuBar          2100
 #define MonthMenuToday        2101

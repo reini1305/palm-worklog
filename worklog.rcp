@@ -39,6 +39,7 @@ BEGIN
     MENUITEM "New Meeting" ID DayMenuNewMeeting "M"
     MENUITEM "New Todo" ID DayMenuNewTodo "T"
     MENUITEM "Copy Open Todos" ID DayMenuCopyTodos "P"
+    MENUITEM "Delete Beginning" ID DayMenuDeleteBegin
     MENUITEM "Beam All Entries" ID DayMenuBeam
     MENUITEM SEPARATOR
     MENUITEM "Preferences..." ID DayMenuPrefs "R"

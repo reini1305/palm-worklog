@@ -436,11 +436,15 @@ Boolean DayFormHandleEvent(EventType *e)
             break;
         case DayMenuPrefs:
             FrmPopupForm(PrefsForm);
+            break;
         case DayMenuDeleteBegin:
             DeleteBegin(frm);
             break;
         case DayMenuAbout:
             FrmAlert(AboutAlert);
+            break;
+        case DayMenuGotoToday:
+            GoToDay(frm, Today());
             break;
         }
         return true;

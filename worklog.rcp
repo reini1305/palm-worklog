@@ -1,7 +1,7 @@
 #include "resources.h"
 
 APPLICATIONICONNAME 1000 "WorkLog"
-VERSION 1 "1.8"
+VERSION 1 "1.9"
 ICONFAMILY "icon_large.bmp" "" "" "" TRANSPARENT 255 0 255
 SMALLICONFAMILY "icon_small.bmp" "" "" "" TRANSPARENT 255 0 255
 
@@ -36,6 +36,7 @@ BEGIN
   BEGIN
     MENUITEM "Begin Now" ID DayMenuBeginNow "B"
     MENUITEM "End Now" ID DayMenuEndNow "E"
+    MENUITEM "Go to Today" ID DayMenuGotoToday "G"
     MENUITEM "New Meeting" ID DayMenuNewMeeting "M"
     MENUITEM "New Todo" ID DayMenuNewTodo "T"
     MENUITEM "Copy Open Todos" ID DayMenuCopyTodos "P"
@@ -68,8 +69,10 @@ MENU ID MonthMenuBar
 BEGIN
   PULLDOWN "Options"
   BEGIN
-    MENUITEM "Go to Today" ID MonthMenuToday "T"
+    MENUITEM "Go to Today" ID MonthMenuToday "G"
     MENUITEM "Beam All Entries" ID MonthMenuBeam
+    MENUITEM SEPARATOR
+    MENUITEM "Preferences..." ID MonthMenuPrefs "R"
     MENUITEM "About WorkLog" ID MonthMenuAbout
   END
 END
@@ -134,7 +137,7 @@ ALERT ID AboutAlert
 INFORMATION
 BEGIN
   TITLE "About WorkLog"
-  MESSAGE "WorkLog 1.8\n\nMeetings, to-dos and work hours, one day at a time."
+  MESSAGE "WorkLog 1.9\n\nMeetings, to-dos and work hours."
   BUTTONS "OK"
 END
 

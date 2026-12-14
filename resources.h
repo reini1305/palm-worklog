@@ -53,11 +53,13 @@
 #define DayMenuBeam           2007
 #define DayMenuPrefs          2008
 #define DayMenuDeleteBegin    2009
+#define DayMenuGotoToday      2010
 
 #define MonthMenuBar          2100
 #define MonthMenuToday        2101
 #define MonthMenuAbout        2102
 #define MonthMenuBeam         2103
+#define MonthMenuPrefs        2104
 
 /* Alerts */
 #define RomIncompatibleAlert  3000

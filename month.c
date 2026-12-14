@@ -264,6 +264,9 @@ Boolean MonthFormHandleEvent(EventType *e)
         case MonthMenuAbout:
             FrmAlert(AboutAlert);
             break;
+        case MonthMenuPrefs:
+            FrmPopupForm(PrefsForm);
+            break;
         }
         return true;
 

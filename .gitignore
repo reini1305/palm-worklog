@@ -1,3 +1,4 @@
+*.rom
 sonytraps.h
 .DS_Store
 sdk/

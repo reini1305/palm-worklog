@@ -17,7 +17,7 @@ void LookFor(FindParamsPtr params)
     Char buf[dowDateStringLength];
     LocalID dbID;
     UInt8 pad = 35;
-    DmOpenRef db = DmOpenDatabaseByTypeCreator(dbType, appCreator, dmModeReadOnly);
+    DmOpenRef db = DmOpenDatabaseByTypeCreator(appDbType, appCreator, dmModeReadOnly);
     if(!db) return;
     DmOpenDatabaseInfo(db, &dbID, NULL, NULL, &cardNo, NULL);
     n = DmNumRecords(db);
@@ -108,12 +108,12 @@ UInt16 FindDay(UInt16 day)
 /* Open the database, creating it if needed; NULL on failure. */
 DmOpenRef OpenWorkLogDB(void)
 {
-    DmOpenRef db = DmOpenDatabaseByTypeCreator(dbType, appCreator,
+    DmOpenRef db = DmOpenDatabaseByTypeCreator(appDbType, appCreator,
                                                dmModeReadWrite);
     if (!db) {
         LocalID id;
         UInt16 attr;
-        if (DmCreateDatabase(0, dbName, appCreator, dbType, false))
+        if (DmCreateDatabase(0, dbName, appCreator, appDbType, false))
             return NULL;
         id = DmFindDatabase(0, dbName);
         DmDatabaseInfo(0, id, NULL, &attr, NULL, NULL, NULL, NULL, NULL,

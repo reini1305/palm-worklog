@@ -4,7 +4,7 @@
 #include <PalmOS.h>
 
 #define appCreator      'WkJn'
-#define dbType          'DATA'
+#define appDbType          'DATA'
 #define dbName          "WorkLogDB-WkJn"
 
 enum { kindDay = 0, kindMeeting = 1, kindTodo = 2 };

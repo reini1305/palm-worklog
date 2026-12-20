@@ -1,5 +1,6 @@
 /*
- * WorkLog - a daily work journal for Palm OS 3.1+
+ * WorkLog - a daily work journal for Palm OS 3.1+ (with support for Sony
+   Clie with OS4.1)
  *
  * Day view:   begin/end of the work day, meetings (left), to-dos (right).
  * Month view: begin/end/duration per day plus a monthly total.
@@ -19,6 +20,7 @@
 #include "calendar.h"
 #include "beam.h"
 #include "prefs.h"
+#include "clie.h"
 
 static void LoadPrefs(void)
 {

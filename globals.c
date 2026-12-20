@@ -26,5 +26,8 @@ Char      gCalendarWeek[4];
 Boolean   gShowFullDescription = true;
 UInt16    gCalCategories = allCategories;
 
+UInt16    gSilkRefNr;
+UInt16    gHRRefNr;
+
 const Char *kMonth[12] = { "Jan", "Feb", "Mar", "Apr", "May", "Jun",
                            "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };

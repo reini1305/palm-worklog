@@ -32,4 +32,7 @@ extern Char      gCalendarWeek[4];
 extern Boolean   gShowFullDescription;
 extern UInt16    gCalCategories;        /* Datebook categories to show */
 
+extern UInt16    gSilkRefNr;
+extern UInt16    gHRRefNr;
+
 #endif //GLOBALS_H

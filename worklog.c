@@ -8,7 +8,7 @@
  * Storage: one database, one record per item, kept sorted by
  * (date, kind, time). Each record is a RecHdr followed by NUL-terminated text.
  */
-
+#include <SonyCLIE.h>
 #include "resources.h"
 #include "constants.h"
 #include "globals.h"
@@ -93,6 +93,57 @@ static Err RomVersionCompatible(UInt16 launchFlags)
     return sysErrRomIncompatible;
 }
 
+static Err SetScreenModeToHR()
+{
+    Err error = errNone;
+    // load the Sony high-resolution library
+    if ((error = SysLibFind(sonySysLibNameHR, &gHRRefNr))){
+        if (error == sysErrLibNotFound) {
+            /* couldn't find lib */
+            error = SysLibLoad( sonySysFileTHRLib, sonySysFileCHRLib, &gHRRefNr );
+        }
+    }
+
+    // set the screen mode to high-resolution
+    if (error == errNone)
+    {
+        if ((error = HROpen(gHRRefNr)) == errNone)
+        {
+            UInt32 w = hrWidth,
+                   h = hrHeight;
+            if ((error = HRWinScreenMode(gHRRefNr, winScreenModeSet, &w, &h, NULL, NULL))
+                != errNone)
+            {
+                HRClose(gHRRefNr);
+            }
+        }
+    }
+
+    if (error != errNone)
+    {
+        gHRRefNr = sysInvalidRefNum;
+    }
+
+    return error;
+}
+
+static void EnableSilk()
+{
+    Err error = errNone;
+    SetScreenModeToHR();
+    if ((error = SysLibFind(sonySysLibNameSilk, &gSilkRefNr))){
+        if (error == sysErrLibNotFound) {
+            /* couldn't find lib */
+            error = SysLibLoad( 'libr', sonySysFileCSilkLib, &gSilkRefNr );
+        }
+    }
+    if (!error ) {
+        if(SilkLibOpen(gSilkRefNr)==errNone) {
+            SilkLibEnableResize(gSilkRefNr);
+        }
+    }
+}
+
 UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
 {
     Err err;
@@ -104,6 +155,7 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
 		case sysAppLaunchCmdNormalLaunch:		// Normal launch: we have a UI, handlers and all the stuff
 			err = OpenDB();
             if (err) return err;
+            EnableSilk();
             OpenCalendar();
             gDay = Today();
             LoadPrefs();

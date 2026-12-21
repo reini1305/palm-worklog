@@ -69,27 +69,30 @@ void HandleDisplayChange(SysNotifyParamType* notifyParamsP)
     FrmUpdateForm(FrmGetFormId(frm), frmRedrawUpdateCode);
 }
 
-void ClieStretchForm(FormType *frm, Coord dy)
+Boolean ClieLayoutForm(FormType *frm)
 {
     UInt16 i, n = FrmGetNumberOfObjects(frm);
-    RectangleType r;
-    r.topLeft.x = 0;
-    r.topLeft.y = 0;
-    WinGetDisplayExtent(&r.extent.x, &r.extent.y);
+    RectangleType wr, r;
+    Coord w, h, dy;
 
-    if (r.extent.y <= 160) {
-        return;
-    }
+    WinGetDisplayExtent(&w, &h);
+    FrmGetFormBounds(frm, &wr);
+    dy = h - wr.extent.y;
+    if (dy == 0) return false;
 
     for (i = 0; i < n; i++) {
         FormObjectKind k = FrmGetObjectType(frm, i);
         if (k == frmTitleObj || k == frmGraffitiStateObj) continue;
         FrmGetObjectBounds(frm, i, &r);
-        if (r.topLeft.y >= 144)              /* bottom bar: move */
+        if (r.topLeft.y >= wr.extent.y - 16)    /* bottom bar: move */
             r.topLeft.y += dy;
-        else if (r.extent.y >= 100)          /* gadget/table: stretch */
+        else if (r.extent.y >= 100)             /* gadget/table: stretch */
             r.extent.y += dy;
         else continue;
         FrmSetObjectBounds(frm, i, &r);
     }
+
+    wr.extent.y = h;
+    WinSetBounds(FrmGetWindowHandle(frm), &wr);
+    return true;
 }

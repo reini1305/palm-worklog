@@ -157,8 +157,8 @@ void DrawColumn(FormType *frm, Column *c)
 
 void DrawDay(FormType *frm)
 {
-    RectangleType rect;
-    WinGetDisplayExtent(&rect.extent.x, &rect.extent.y);
+    RectangleType r;
+
     FormatDay(gDay, gDateLabel);
     CtlSetLabel((ControlType *)GetObj(frm, DayDate), gDateLabel);
     FormatTime(gBegin, gBeginLabel);
@@ -170,7 +170,8 @@ void DrawDay(FormType *frm)
 
     DrawColumn(frm, &gCols[0]);
     DrawColumn(frm, &gCols[1]);
-    WinDrawLine(83, 33, 83, rect.extent.y - 18);
+    GetBounds(frm, DayMeetings, &r);
+    WinDrawLine(83, r.topLeft.y, 83, r.topLeft.y + r.extent.y - 1);
 }
 
 void GoToDay(FormType *frm, UInt16 day)
@@ -340,7 +341,7 @@ Boolean DayFormHandleEvent(EventType *e)
 
     switch (e->eType) {
     case frmOpenEvent:
-        ClieStretchForm(frm, 80);
+        ClieLayoutForm(frm);
         InitColumns(frm);
         LoadDay();
         FrmDrawForm(frm);
@@ -348,6 +349,7 @@ Boolean DayFormHandleEvent(EventType *e)
         return true;
 
     case frmUpdateEvent:
+        if (ClieLayoutForm(frm)) WinEraseWindow();
         LoadDay();
         FrmDrawForm(frm);
         DrawDay(frm);

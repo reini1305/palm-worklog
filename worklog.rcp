@@ -1,7 +1,7 @@
 #include "resources.h"
 
 APPLICATIONICONNAME 1000 "WorkLog"
-VERSION 1 "1.9"
+VERSION 1 "1.10"
 ICONFAMILY "icon_large.bmp" "" "" "" TRANSPARENT 255 0 255
 SMALLICONFAMILY "icon_small.bmp" "" "" "" TRANSPARENT 255 0 255
 
@@ -58,7 +58,7 @@ BEGIN
   BUTTON "Sep 2026" ID MonthLabel AT (98 1 50 12) NOFRAME FONT 1
   REPEATBUTTON "\003" ID MonthNext AT (148 1 10 12) NOFRAME FONT 4
 
-  TABLE ID MonthTable AT (0 30 152 110) ROWS 10 COLUMNS 4 COLUMNWIDTHS 56 32 32 32
+  TABLE ID MonthTable AT (0 30 152 110) ROWS 15 COLUMNS 4 COLUMNWIDTHS 56 32 32 32
   SCROLLBAR ID MonthTableBar AT (153 30 7 110) VALUE 0 MIN 0 MAX 0 PAGESIZE 9
 
   BUTTON "Today" ID MonthToday AT (1 147 36 12)
@@ -137,7 +137,7 @@ ALERT ID AboutAlert
 INFORMATION
 BEGIN
   TITLE "About WorkLog"
-  MESSAGE "WorkLog 1.9\n\nMeetings, to-dos and work hours."
+  MESSAGE "WorkLog 1.10\n\nMeetings, to-dos and work hours."
   BUTTONS "OK"
 END
 

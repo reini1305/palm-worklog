@@ -15,5 +15,5 @@
 
 void EnableSilk();
 void HandleDisplayChange(SysNotifyParamType* notifyParamsP);
-void ClieStretchForm(FormType *frm, Coord dy);
+Boolean ClieLayoutForm(FormType *frm);
 #endif

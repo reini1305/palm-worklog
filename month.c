@@ -4,6 +4,7 @@
 #include "resources.h"
 #include "database.h"
 #include "beam.h"
+#include "clie.h"
 
 enum { colDay, colBegin, colEnd, colDuration, numMonthCols };
 static const Char *kMonthCols[numMonthCols] = { "Day", "Begin", "End", "Time" };
@@ -118,7 +119,7 @@ static void DrawMonthHeader(FormType *frm)
 static void DrawMonth(FormType *frm)
 {
     TableType *t = (TableType *)GetObj(frm, MonthTable);
-    RectangleType r, totalR;
+    RectangleType r, totalR, todayR;
     UInt16 i, rows = TblGetNumberOfRows(t);
     Int16 maxTop;
     Int32 total = 0;
@@ -146,10 +147,11 @@ static void DrawMonth(FormType *frm)
         if (Duration(i) > 0) total += Duration(i);
     StrCopy(buf, " ");
     FormatTime((Int16)total, buf + StrLen(buf));
-    RctSetRectangle(&totalR, 96, 147, 84, 12);
+    GetBounds(frm, MonthToday, &todayR);
+    RctSetRectangle(&totalR, 96, todayR.topLeft.y, 84, 12);
     WinEraseRectangle(&totalR, 0);
     FntSetFont(boldFont);
-    DrawRightAligned(buf, r.topLeft.x + r.extent.x - 2, 148);
+    DrawRightAligned(buf, r.topLeft.x + r.extent.x - 2, todayR.topLeft.y);
     FntSetFont(old);
 }
 
@@ -187,6 +189,7 @@ Boolean MonthFormHandleEvent(EventType *e)
 
     switch (e->eType) {
     case frmOpenEvent:
+        ClieLayoutForm(frm);
         InitMonthTable(frm);
         FrmDrawForm(frm);
         DrawMonthHeader(frm);
@@ -194,6 +197,7 @@ Boolean MonthFormHandleEvent(EventType *e)
         return true;
 
     case frmUpdateEvent:
+        if (ClieLayoutForm(frm)) WinEraseWindow();
         FrmDrawForm(frm);
         DrawMonthHeader(frm);
         ShowMonth(frm, false);

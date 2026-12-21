@@ -6,6 +6,7 @@
 #include "calendar.h"
 #include "beam.h"
 #include "prefs.h"
+#include "clie.h"
 
 static void AddLines(Column *c, UInt16 rec, Char *text, UInt8 cal)
 {
@@ -156,6 +157,8 @@ void DrawColumn(FormType *frm, Column *c)
 
 void DrawDay(FormType *frm)
 {
+    RectangleType rect;
+    WinGetDisplayExtent(&rect.extent.x, &rect.extent.y);
     FormatDay(gDay, gDateLabel);
     CtlSetLabel((ControlType *)GetObj(frm, DayDate), gDateLabel);
     FormatTime(gBegin, gBeginLabel);
@@ -167,7 +170,7 @@ void DrawDay(FormType *frm)
 
     DrawColumn(frm, &gCols[0]);
     DrawColumn(frm, &gCols[1]);
-    WinDrawLine(83, 33, 83, 142);
+    WinDrawLine(83, 33, 83, rect.extent.y - 18);
 }
 
 void GoToDay(FormType *frm, UInt16 day)
@@ -337,6 +340,7 @@ Boolean DayFormHandleEvent(EventType *e)
 
     switch (e->eType) {
     case frmOpenEvent:
+        ClieStretchForm(frm, 80);
         InitColumns(frm);
         LoadDay();
         FrmDrawForm(frm);

@@ -10,7 +10,7 @@ CFLAGS  = -palmos4 -O2 -Wall -Isdk/sony -Isdk/sony/System -Isdk/sony/Libraries
 APP     = WorkLog
 CREATOR = WkJn
 HEADERS = resources.h constants.h globals.h helpers.h day.h month.h database.h editor.h calendar.h beam.h prefs.h clie.h sonytraps.h
-OBJS    = worklog.o globals.o helpers.o day.o month.o database.o editor.o calendar.o beam.o prefs.o
+OBJS    = worklog.o globals.o helpers.o day.o month.o database.o editor.o calendar.o beam.o prefs.o clie.o
 
 all: $(APP).prc
 

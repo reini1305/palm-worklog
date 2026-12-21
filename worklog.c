@@ -93,57 +93,6 @@ static Err RomVersionCompatible(UInt16 launchFlags)
     return sysErrRomIncompatible;
 }
 
-static Err SetScreenModeToHR()
-{
-    Err error = errNone;
-    // load the Sony high-resolution library
-    if ((error = SysLibFind(sonySysLibNameHR, &gHRRefNr))){
-        if (error == sysErrLibNotFound) {
-            /* couldn't find lib */
-            error = SysLibLoad( sonySysFileTHRLib, sonySysFileCHRLib, &gHRRefNr );
-        }
-    }
-
-    // set the screen mode to high-resolution
-    if (error == errNone)
-    {
-        if ((error = HROpen(gHRRefNr)) == errNone)
-        {
-            UInt32 w = hrWidth,
-                   h = hrHeight;
-            if ((error = HRWinScreenMode(gHRRefNr, winScreenModeSet, &w, &h, NULL, NULL))
-                != errNone)
-            {
-                HRClose(gHRRefNr);
-            }
-        }
-    }
-
-    if (error != errNone)
-    {
-        gHRRefNr = sysInvalidRefNum;
-    }
-
-    return error;
-}
-
-static void EnableSilk()
-{
-    Err error = errNone;
-    SetScreenModeToHR();
-    if ((error = SysLibFind(sonySysLibNameSilk, &gSilkRefNr))){
-        if (error == sysErrLibNotFound) {
-            /* couldn't find lib */
-            error = SysLibLoad( 'libr', sonySysFileCSilkLib, &gSilkRefNr );
-        }
-    }
-    if (!error ) {
-        if(SilkLibOpen(gSilkRefNr)==errNone) {
-            SilkLibEnableResize(gSilkRefNr);
-        }
-    }
-}
-
 UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
 {
     Err err;
@@ -167,7 +116,23 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
             DmCloseDatabase(gDB);
             CloseCalendar();
 			break;
-			
+
+        case sysAppLaunchCmdNotify:            // For Sony Clie: user clicked on resize button
+        {
+            SysNotifyParamType* notifyParamsP = (SysNotifyParamType*) cmdPBP;
+            switch (notifyParamsP->notifyType)
+            {
+                case sysNotifyDisplayChangeEvent:
+                {
+                    if (launchFlags & sysAppLaunchFlagSubCall)
+                    {
+                        HandleDisplayChange(notifyParamsP);
+                    }
+                    break;
+                }
+            }
+            break;
+        }
 		case sysAppLaunchCmdFind:				// STEP 2: here we are... system requests us to search for data that user is looking for
             LookFor((FindParamsPtr)cmdPBP);
 			break;

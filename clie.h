@@ -13,4 +13,7 @@
 #include <SonySilkLib.h>
 #include "sonytraps.h"
 
+void EnableSilk();
+void HandleDisplayChange(SysNotifyParamType* notifyParamsP);
+void ClieStretchForm(FormType *frm, Coord dy);
 #endif

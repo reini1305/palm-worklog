@@ -8,7 +8,7 @@
  * Storage: one database, one record per item, kept sorted by
  * (date, kind, time). Each record is a RecHdr followed by NUL-terminated text.
  */
-#include <SonyCLIE.h>
+#include <PalmOS.h>
 #include "resources.h"
 #include "constants.h"
 #include "globals.h"

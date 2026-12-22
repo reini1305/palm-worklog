@@ -70,6 +70,16 @@ static void DrawMonthCell(void *table, Int16 row, Int16 col, RectangleType *b)
     WinDrawGrayLine(b->topLeft.x, bottom, right + 1, bottom);
 }
 
+static UInt16 GetNumberOfRows(TableType *t, FormType *frm){
+    UInt16 rows = TblGetNumberOfRows(t);
+    RectangleType wr;
+    FrmGetFormBounds(frm, &wr);
+    if (wr.extent.y <= 160){
+        rows = 10;
+    }
+    return rows;
+}
+
 static void InitMonthTable(FormType *frm)
 {
     TableType *t = (TableType *)GetObj(frm, MonthTable);
@@ -120,7 +130,7 @@ static void DrawMonth(FormType *frm)
 {
     TableType *t = (TableType *)GetObj(frm, MonthTable);
     RectangleType r, totalR, todayR;
-    UInt16 i, rows = TblGetNumberOfRows(t);
+    UInt16 i, rows = GetNumberOfRows(t, frm);
     Int16 maxTop;
     Int32 total = 0;
     Char buf[dowDateStringLength];
@@ -241,8 +251,8 @@ Boolean MonthFormHandleEvent(EventType *e)
 
     case keyDownEvent:
         if (EvtKeydownIsVirtual(e)) {
-            UInt16 rows = TblGetNumberOfRows(
-                (TableType *)GetObj(frm, MonthTable));
+            UInt16 rows = GetNumberOfRows(
+                (TableType *)GetObj(frm, MonthTable), frm);
             if (e->data.keyDown.chr == vchrPageUp) {
                 gMonthTop = gMonthTop > rows - 1 ? gMonthTop - (rows - 1) : 0;
                 DrawMonth(frm);

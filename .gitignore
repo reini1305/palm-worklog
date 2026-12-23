@@ -1,3 +1,4 @@
+*.bin
 *.rom
 sonytraps.h
 .DS_Store

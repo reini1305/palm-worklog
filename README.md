@@ -30,6 +30,7 @@ Toolchain setup (once):
 - [savaughn/prc-tools-remix](https://github.com/savaughn/prc-tools-remix),
 - [jichu4n/pilrc](https://github.com/jichu4n/pilrc)
 - [palm-os-sdk](https://github.com/jichu4n/palm-os-sdk)
+- Download Sony Clie SDK (e.g. from palmdb.net) and install using `tools/install_sony_sdk.sh`
 
 Native `make `
 

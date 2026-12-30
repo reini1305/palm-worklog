@@ -422,8 +422,20 @@ Boolean DayFormHandleEvent(EventType *e)
             if (e->data.keyDown.chr == 'm') {
                 OpenEditor(-1, kindMeeting);
                 return true;
-            } else  if (e->data.keyDown.chr == 't') {
+            } else if (e->data.keyDown.chr == 't') {
                 OpenEditor(-1, kindTodo);
+                return true;
+            } else if (e->data.keyDown.chr == 'b') {
+                SetDayTimes(frm, NowMinutes(), gEnd);
+                return true;
+            } else if (e->data.keyDown.chr == 'e') {
+                SetDayTimes(frm, gBegin, NowMinutes());
+                return true;
+            } else if (e->data.keyDown.chr == 'c') {
+                CopyOpenTodos(frm);
+                return true;
+            } else if (e->data.keyDown.chr == 'g') {
+                GoToDay(frm, Today());
                 return true;
             }
         }

@@ -30,15 +30,17 @@ static void LoadPrefs(void)
     if (ver == noPreferenceFound) return;
     if (ver >= 1 && size >= sizeof(Boolean))      /* v1 had only this */
         gShowFullDescription = p.showFullDescription;
-    if (ver >= 2 && size >= sizeof(p))
+    if (ver >= 2 && size >= sizeof(p)) {
         gCalCategories = p.calCategories;
+        gIsFullScreen = p.isFullScreen;
+    }
 }
 
 static void SavePrefs(void)
 {
     AppPrefs p;
     p.showFullDescription = gShowFullDescription;
-    p.reserved = 0;
+    p.isFullScreen = gIsFullScreen;
     p.calCategories = gCalCategories;
     PrefSetAppPreferences(appCreator, appPrefID, appPrefVersion,
                           &p, sizeof(p), true);
@@ -104,10 +106,10 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
 		case sysAppLaunchCmdNormalLaunch:		// Normal launch: we have a UI, handlers and all the stuff
 			err = OpenDB();
             if (err) return err;
+            LoadPrefs();
             EnableSilk();
             OpenCalendar();
             gDay = Today();
-            LoadPrefs();
             RegisterBeam();
             FrmGotoForm(DayForm);
             EventLoop();

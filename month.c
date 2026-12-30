@@ -253,12 +253,12 @@ Boolean MonthFormHandleEvent(EventType *e)
         if (EvtKeydownIsVirtual(e)) {
             UInt16 rows = GetNumberOfRows(
                 (TableType *)GetObj(frm, MonthTable), frm);
-            if (e->data.keyDown.chr == vchrPageUp) {
+            if (e->data.keyDown.chr == vchrPageUp || e->data.keyDown.chr == vchrJogUp) {
                 gMonthTop = gMonthTop > rows - 1 ? gMonthTop - (rows - 1) : 0;
                 DrawMonth(frm);
                 return true;
             }
-            if (e->data.keyDown.chr == vchrPageDown) {
+            if (e->data.keyDown.chr == vchrPageDown || e->data.keyDown.chr == vchrJogDown) {
                 gMonthTop += rows - 1;   /* clamped in DrawMonth */
                 DrawMonth(frm);
                 return true;

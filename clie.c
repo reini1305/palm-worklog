@@ -57,6 +57,10 @@ void EnableSilk()
                    != errNone)
             {
                 SilkLibOpen(gSilkRefNr);
+                // restore fullscreen state
+                if (gIsFullScreen) {
+                    SilkLibResizeDispWin(gSilkRefNr, silkResizeToStatus);
+                }
             }
         }
     }
@@ -94,5 +98,6 @@ Boolean ClieLayoutForm(FormType *frm)
 
     wr.extent.y = h;
     WinSetBounds(FrmGetWindowHandle(frm), &wr);
+    gIsFullScreen = h > 160;
     return true;
 }

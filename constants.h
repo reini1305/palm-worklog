@@ -54,7 +54,7 @@ typedef struct {
 
 typedef struct {
     Boolean showFullDescription;
-    UInt8   reserved;
+    Boolean isFullScreen;
     UInt16  calCategories;  /* bit n set: show Datebook category n */
 } AppPrefs;
 

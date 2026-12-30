@@ -409,12 +409,21 @@ Boolean DayFormHandleEvent(EventType *e)
 
     case keyDownEvent:
         if (EvtKeydownIsVirtual(e)) {
-            if (e->data.keyDown.chr == vchrPageUp) {
+            if (e->data.keyDown.chr == vchrPageUp || e->data.keyDown.chr == vchrJogUp) {
                 GoToDay(frm, gDay - 1);
                 return true;
             }
-            if (e->data.keyDown.chr == vchrPageDown) {
+            if (e->data.keyDown.chr == vchrPageDown || e->data.keyDown.chr == vchrJogDown) {
                 GoToDay(frm, gDay + 1);
+                return true;
+            }
+        }
+        else {
+            if (e->data.keyDown.chr == 'm') {
+                OpenEditor(-1, kindMeeting);
+                return true;
+            } else  if (e->data.keyDown.chr == 't') {
+                OpenEditor(-1, kindTodo);
                 return true;
             }
         }

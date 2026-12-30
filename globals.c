@@ -24,6 +24,7 @@ Char      gMonthLabel[10], gEditTimeLabel[6];
 Char      gCalendarWeek[4];
 
 Boolean   gShowFullDescription = true;
+Boolean   gIsFullScreen = false;
 UInt16    gCalCategories = allCategories;
 
 UInt16    gSilkRefNr;

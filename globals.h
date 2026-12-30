@@ -30,6 +30,7 @@ extern const Char *kMonth[12];
 extern Char      gCalendarWeek[4];
 
 extern Boolean   gShowFullDescription;
+extern Boolean   gIsFullScreen;
 extern UInt16    gCalCategories;        /* Datebook categories to show */
 
 extern UInt16    gSilkRefNr;

@@ -1,7 +1,8 @@
 #include "resources.h"
 
 APPLICATIONICONNAME 1000 "WorkLog"
-VERSION 1 "1.11"
+TAIC ID 1000 "Main"
+VERSION 1 "1.12"
 ICONFAMILY "icon_large.bmp" "" "" "" TRANSPARENT 255 0 255
 SMALLICONFAMILY "icon_small.bmp" "" "" "" TRANSPARENT 255 0 255
 
@@ -137,7 +138,7 @@ ALERT ID AboutAlert
 INFORMATION
 BEGIN
   TITLE "About WorkLog"
-  MESSAGE "WorkLog 1.11\n\nMeetings, to-dos and work hours."
+  MESSAGE "WorkLog 1.12\n\nMeetings, to-dos and work hours."
   BUTTONS "OK"
 END
 

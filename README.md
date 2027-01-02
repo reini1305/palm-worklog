@@ -1,3 +1,5 @@
+This repository is archived, please visit its new home at https://codeberg.org/reini1305/palm-worklog
+
 # WorkLog - Palm OS work journal
 
 ![Day](images/day.png)
